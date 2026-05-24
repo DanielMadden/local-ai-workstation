@@ -1,0 +1,17 @@
+[
+  {
+    "id": "short_reasoning",
+    "category": "reasoning",
+    "prompt": "Answer in 3 concise bullets: what are the tradeoffs between running local AI models and using hosted frontier models?"
+  },
+  {
+    "id": "coding_plan",
+    "category": "coding",
+    "prompt": "You are given a Python CLI that sometimes hangs when calling an HTTP API. Give a practical debugging plan and include two concrete code-level mitigations. Keep the answer under 250 words."
+  },
+  {
+    "id": "structured_extraction",
+    "category": "structured",
+    "prompt": "Return only valid JSON with keys summary, risks, and next_steps. Summarize this situation: A local AI workstation uses Ollama for models, Open WebUI for chat, and SearXNG for web search."
+  }
+]

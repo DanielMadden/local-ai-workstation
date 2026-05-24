@@ -38,7 +38,7 @@ These models are installed in Ollama:
 | `glm-4.7-flash:q8_0` | 31 GB | Fast general assistant work and multilingual tasks |
 | `qwen3-embedding:latest` | 4.7 GB | Embeddings for retrieval/RAG, not normal chat |
 
-See [docs/models.md](docs/models.md) for selection guidance.
+See [docs/models.md](docs/models.md) for selection guidance and [docs/benchmarking.md](docs/benchmarking.md) for local performance testing.
 
 ## Daily Commands
 
@@ -54,6 +54,9 @@ docker compose logs -f
 
 # Run smoke checks
 ./scripts/status.sh
+
+# Run a small model benchmark
+python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gemma4:31b-mlx --repeat 1
 
 # Stop services
 docker compose down
