@@ -21,7 +21,7 @@ Current retention call:
 | `qwen3-coder:30b` | Keep as the default local model. |
 | `gpt-oss:120b` | Keep as the high-quality local reasoner. |
 | `qwen3-embedding:latest` | Keep for RAG/semantic search. |
-| `glm-4.7-flash:q8_0` | Optional; remove if disk/RAM simplicity matters more than multilingual experimentation. |
+| `glm-4.7-flash:q8_0` | Removed after benchmarking. |
 | `gemma4:31b-mlx` | Removed after benchmarking. |
 | `qwen3.5:27b-q8_0` | Removed after benchmarking. |
 
@@ -111,6 +111,8 @@ Tradeoffs:
 - first-pass local benchmark latency was too slow for interactive use in this setup
 
 ## `glm-4.7-flash:q8_0`
+
+Status: removed from local Ollama storage after benchmarking.
 
 Best for:
 

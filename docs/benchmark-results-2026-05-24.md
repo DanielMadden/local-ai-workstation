@@ -104,9 +104,9 @@ Removed after this review:
 - `qwen3.5:27b-q8_0`: removed because the first pass was not usable interactively.
 - `gemma4:31b-mlx`: removed because it was slow here and missed strict JSON formatting.
 
-Still optional:
+Also removed after this review:
 
-- `glm-4.7-flash:q8_0`: optional short-term keep only if you want to test multilingual behavior. It did not beat `qwen3-coder:30b` or `gpt-oss:120b` on speed/quality in this local setup.
+- `glm-4.7-flash:q8_0`: removed because it did not beat `qwen3-coder:30b` or `gpt-oss:120b` on speed/quality in this local setup.
 
 Add candidates to test next:
 

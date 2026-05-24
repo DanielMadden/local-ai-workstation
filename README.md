@@ -33,7 +33,6 @@ These models are installed in Ollama:
 | --- | ---: | --- |
 | `qwen3-coder:30b` | 18 GB | Coding agent behavior, repo edits, shell/tool workflows |
 | `gpt-oss:120b` | 65 GB | General reasoning, hard planning, broad analysis |
-| `glm-4.7-flash:q8_0` | 31 GB | Optional multilingual/lightweight comparison model |
 | `qwen3-embedding:latest` | 4.7 GB | Embeddings for retrieval/RAG, not normal chat |
 
 See [docs/models.md](docs/models.md) for selection guidance, [docs/benchmarking.md](docs/benchmarking.md) for local performance testing, and [docs/advanced-benchmark-results-2026-05-24.md](docs/advanced-benchmark-results-2026-05-24.md) for sampled coding/reasoning/RAG eval results.

@@ -82,7 +82,6 @@ Smoke test:
 
 ```text
 gpt-oss:120b              65 GB
-glm-4.7-flash:q8_0        31 GB
 qwen3-embedding:latest    4.7 GB
 qwen3-coder:30b           18 GB
 ```
@@ -92,7 +91,7 @@ Current guidance:
 - `qwen3-coder:30b`: coding-agent default
 - `gpt-oss:120b`: strongest local general reasoning
 - `qwen3-embedding:latest`: embeddings/RAG/memory, not chat
-- `glm-4.7-flash:q8_0`: optional multilingual/lightweight comparison model
+- `glm-4.7-flash:q8_0`: removed after benchmarking
 - `gemma4:31b-mlx`: removed after benchmarking
 - `qwen3.5:27b-q8_0`: removed after benchmarking
 
@@ -207,7 +206,7 @@ Current recommendation:
 - Keep `qwen3-embedding:latest` for RAG/semantic search.
 - `qwen3.5:27b-q8_0` was removed; first-pass latency was not interactive.
 - `gemma4:31b-mlx` was removed; warmed repeat was slow and missed strict JSON-only output.
-- Treat `glm-4.7-flash:q8_0` as optional; keep only for multilingual/lightweight comparison testing.
+- `glm-4.7-flash:q8_0` was removed; it did not beat the keeper models.
 
 Advanced benchmark result:
 
@@ -217,7 +216,6 @@ Advanced benchmark result:
 
 ## Suggested Next Steps
 
-1. Decide whether to keep or remove `glm-4.7-flash:q8_0`.
-2. Benchmark a smaller Qwen Coder model as a faster fallback.
-3. Run a task-specific web-search benchmark through Open WebUI/SearXNG.
-4. Benchmark memory/RAG behavior separately with `qwen3-embedding:latest`.
+1. Benchmark a smaller Qwen Coder model as a faster fallback.
+2. Run a task-specific web-search benchmark through Open WebUI/SearXNG.
+3. Benchmark memory/RAG behavior separately with `qwen3-embedding:latest`.

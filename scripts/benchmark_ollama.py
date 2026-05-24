@@ -12,7 +12,6 @@ from pathlib import Path
 DEFAULT_MODELS = [
     "qwen3-coder:30b",
     "gpt-oss:120b",
-    "glm-4.7-flash:q8_0",
 ]
 
 
