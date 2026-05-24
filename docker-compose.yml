@@ -1,0 +1,32 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: local-searxng
+    restart: unless-stopped
+    ports:
+      - "18080:8080"
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      SEARXNG_BASE_URL: "http://localhost:18080/"
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: local-open-webui
+    restart: unless-stopped
+    depends_on:
+      - searxng
+    ports:
+      - "3000:8080"
+    volumes:
+      - open-webui-data:/app/backend/data
+    environment:
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      ENABLE_WEB_SEARCH: "true"
+      WEB_SEARCH_ENGINE: "searxng"
+      SEARXNG_QUERY_URL: "http://searxng:8080/search?q=<query>&format=json"
+
+volumes:
+  open-webui-data:
+    external: true
+    name: open-webui-searxng_open-webui-data
