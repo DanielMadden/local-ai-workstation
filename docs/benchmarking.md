@@ -135,3 +135,9 @@ Current local benchmark report:
 ```text
 docs/benchmark-results-2026-05-24.md
 ```
+
+Advanced sampled benchmark report:
+
+```text
+docs/advanced-benchmark-results-2026-05-24.md
+```

@@ -25,6 +25,8 @@ Current retention call:
 | `gemma4:31b-mlx` | Remove or deprioritize unless you want a Gemma comparison model. |
 | `qwen3.5:27b-q8_0` | Remove or deprioritize; first-pass latency was not interactive. |
 
+The sampled advanced benchmark strengthened the split: `gpt-oss:120b` passed every coding/reasoning/JSON/RAG task, while `qwen3-coder:30b` was much faster and missed one edge case. See `docs/advanced-benchmark-results-2026-05-24.md`.
+
 ## `qwen3-coder:30b`
 
 Best for:

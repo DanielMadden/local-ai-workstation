@@ -24,7 +24,13 @@ python3 scripts/advanced_benchmark_ollama.py \
   --summary benchmarks/advanced-summary.json
 ```
 
-Raw result files are ignored by git. Promote durable findings into a dated report under `docs/`.
+Dated advanced result files can be committed when they are small enough to review. Promote durable findings into a dated report under `docs/`.
+
+The first run is documented in:
+
+```text
+docs/advanced-benchmark-results-2026-05-24.md
+```
 
 ## Important Limitations
 

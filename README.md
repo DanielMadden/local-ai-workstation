@@ -38,7 +38,7 @@ These models are installed in Ollama:
 | `glm-4.7-flash:q8_0` | 31 GB | Optional multilingual/lightweight comparison model |
 | `qwen3-embedding:latest` | 4.7 GB | Embeddings for retrieval/RAG, not normal chat |
 
-See [docs/models.md](docs/models.md) for selection guidance and [docs/benchmarking.md](docs/benchmarking.md) for local performance testing.
+See [docs/models.md](docs/models.md) for selection guidance, [docs/benchmarking.md](docs/benchmarking.md) for local performance testing, and [docs/advanced-benchmark-results-2026-05-24.md](docs/advanced-benchmark-results-2026-05-24.md) for sampled coding/reasoning/RAG eval results.
 
 ## Daily Commands
 

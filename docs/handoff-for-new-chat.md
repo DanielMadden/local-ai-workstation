@@ -188,6 +188,12 @@ Warmed repeat benchmarks were reviewed and summarized in:
 docs/benchmark-results-2026-05-24.md
 ```
 
+Advanced sampled coding/reasoning/schema/RAG benchmarks were added and summarized in:
+
+```text
+docs/advanced-benchmark-results-2026-05-24.md
+```
+
 The benchmark harness now supports:
 
 ```sh
@@ -204,6 +210,12 @@ Current recommendation:
 - Remove or deprioritize `qwen3.5:27b-q8_0`; first-pass latency was not interactive.
 - Remove or deprioritize `gemma4:31b-mlx`; warmed repeat was slow and missed strict JSON-only output.
 - Treat `glm-4.7-flash:q8_0` as optional; keep only for multilingual/lightweight comparison testing.
+
+Advanced benchmark result:
+
+- `gpt-oss:120b`: 8/8, about 39.33s total.
+- `qwen3-coder:30b`: 7/8, about 9.41s total.
+- `qwen3-coder:30b` only missed a whitespace-only input edge case in one HumanEval/MBPP-style coding task.
 
 ## Suggested Next Steps
 
