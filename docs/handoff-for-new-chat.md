@@ -38,6 +38,7 @@ docs/architecture.md
 docs/models.md
 docs/operations.md
 docs/what-we-did.md
+docs/next-tasks.md
 docs/benchmarking.md
 scripts/status.sh
 scripts/benchmark_ollama.py
@@ -216,6 +217,7 @@ Advanced benchmark result:
 
 ## Suggested Next Steps
 
-1. Benchmark a smaller Qwen Coder model as a faster fallback.
-2. Run a task-specific web-search benchmark through Open WebUI/SearXNG.
-3. Benchmark memory/RAG behavior separately with `qwen3-embedding:latest`.
+1. trackthis: investigate local browser-agentic capabilities for Codex, Claude, and local models. See `docs/next-tasks.md`.
+2. Benchmark a smaller Qwen Coder model as a faster fallback.
+3. Run a task-specific web-search benchmark through Open WebUI/SearXNG.
+4. Benchmark memory/RAG behavior separately with `qwen3-embedding:latest`.

@@ -37,6 +37,8 @@ These models are installed in Ollama:
 
 See [docs/models.md](docs/models.md) for selection guidance, [docs/benchmarking.md](docs/benchmarking.md) for local performance testing, and [docs/advanced-benchmark-results-2026-05-24.md](docs/advanced-benchmark-results-2026-05-24.md) for sampled coding/reasoning/RAG eval results.
 
+Next tracked work is in [docs/next-tasks.md](docs/next-tasks.md).
+
 ## Daily Commands
 
 ```sh
