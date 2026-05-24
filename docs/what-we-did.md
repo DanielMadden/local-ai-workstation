@@ -13,8 +13,6 @@ The local model list currently includes:
 ```text
 gpt-oss:120b
 glm-4.7-flash:q8_0
-qwen3.5:27b-q8_0
-gemma4:31b-mlx
 qwen3-embedding:latest
 qwen3-coder:30b
 ```
@@ -25,7 +23,7 @@ The main split is:
 
 - Qwen Coder for coding-agent style work
 - gpt-oss 120B for stronger general reasoning
-- Gemma/Qwen/GLM as optional comparison models, not current defaults
+- GLM as an optional comparison model, not a current default
 - Qwen embedding for retrieval, not chat
 
 ## 3. Added A Web Tool Layer
@@ -66,7 +64,8 @@ The warmed repeat benchmark found:
 
 - `qwen3-coder:30b` is the best daily default on this machine.
 - `gpt-oss:120b` is the best high-quality local reasoning model.
-- `gemma4:31b-mlx`, `qwen3.5:27b-q8_0`, and `glm-4.7-flash:q8_0` are optional or removable unless a specific future benchmark shows a workload where they win.
+- `gemma4:31b-mlx` and `qwen3.5:27b-q8_0` were removed after benchmarking.
+- `glm-4.7-flash:q8_0` remains optional unless a specific future benchmark shows a workload where it wins.
 
 See:
 

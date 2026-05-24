@@ -17,7 +17,7 @@ It does not automatically grade answer quality. Human review still matters, espe
 
 ```sh
 cd /Users/danielmadden/Documents/Programming/local-ai-workstation
-python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gemma4:31b-mlx --repeat 1
+python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gpt-oss:120b --repeat 1
 ```
 
 Results are written to:
@@ -84,7 +84,7 @@ For quality:
 
 ### Choose Smaller Or More Efficient Models
 
-The largest model is not always the best user experience. `gpt-oss:120b` may reason better, but `qwen3-coder:30b` or `gemma4:31b-mlx` may feel much better interactively.
+The largest model is not always the best user experience. `gpt-oss:120b` may reason better, but `qwen3-coder:30b` feels much better interactively.
 
 ### Keep Context Reasonable
 

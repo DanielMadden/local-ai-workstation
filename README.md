@@ -33,8 +33,6 @@ These models are installed in Ollama:
 | --- | ---: | --- |
 | `qwen3-coder:30b` | 18 GB | Coding agent behavior, repo edits, shell/tool workflows |
 | `gpt-oss:120b` | 65 GB | General reasoning, hard planning, broad analysis |
-| `gemma4:31b-mlx` | 20 GB | Optional Gemma-family comparison model |
-| `qwen3.5:27b-q8_0` | 29 GB | Optional; first-pass benchmark was too slow for daily use |
 | `glm-4.7-flash:q8_0` | 31 GB | Optional multilingual/lightweight comparison model |
 | `qwen3-embedding:latest` | 4.7 GB | Embeddings for retrieval/RAG, not normal chat |
 
@@ -56,7 +54,7 @@ docker compose logs -f
 ./scripts/status.sh
 
 # Run a small model benchmark
-python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gemma4:31b-mlx --repeat 1
+python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gpt-oss:120b --repeat 1
 
 # Stop services
 docker compose down

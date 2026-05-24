@@ -99,10 +99,13 @@ Keep:
 - `gpt-oss:120b`: strongest local reasoning model when quality matters more than latency.
 - `qwen3-embedding:latest`: keep for embeddings/RAG; it is not part of chat benchmarks.
 
-Remove or deprioritize:
+Removed after this review:
 
-- `qwen3.5:27b-q8_0`: remove unless there is a separate task where it wins quality; the first pass was not usable interactively.
-- `gemma4:31b-mlx`: remove unless you specifically want a Gemma-family comparison model. It is slow here and misses strict JSON formatting.
+- `qwen3.5:27b-q8_0`: removed because the first pass was not usable interactively.
+- `gemma4:31b-mlx`: removed because it was slow here and missed strict JSON formatting.
+
+Still optional:
+
 - `glm-4.7-flash:q8_0`: optional short-term keep only if you want to test multilingual behavior. It did not beat `qwen3-coder:30b` or `gpt-oss:120b` on speed/quality in this local setup.
 
 Add candidates to test next:

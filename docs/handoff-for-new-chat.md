@@ -83,8 +83,6 @@ Smoke test:
 ```text
 gpt-oss:120b              65 GB
 glm-4.7-flash:q8_0        31 GB
-qwen3.5:27b-q8_0          29 GB
-gemma4:31b-mlx            20 GB
 qwen3-embedding:latest    4.7 GB
 qwen3-coder:30b           18 GB
 ```
@@ -95,8 +93,8 @@ Current guidance:
 - `gpt-oss:120b`: strongest local general reasoning
 - `qwen3-embedding:latest`: embeddings/RAG/memory, not chat
 - `glm-4.7-flash:q8_0`: optional multilingual/lightweight comparison model
-- `gemma4:31b-mlx`: optional Gemma-family comparison model
-- `qwen3.5:27b-q8_0`: remove/deprioritize; first-pass latency was not interactive
+- `gemma4:31b-mlx`: removed after benchmarking
+- `qwen3.5:27b-q8_0`: removed after benchmarking
 
 ## Benchmark Harness
 
@@ -121,7 +119,7 @@ Docs:
 Quick benchmark:
 
 ```sh
-python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gemma4:31b-mlx --repeat 1
+python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gpt-oss:120b --repeat 1
 ```
 
 First benchmark results already observed:
@@ -207,8 +205,8 @@ Current recommendation:
 - Keep `qwen3-coder:30b` as the default local model.
 - Keep `gpt-oss:120b` for high-quality local reasoning.
 - Keep `qwen3-embedding:latest` for RAG/semantic search.
-- Remove or deprioritize `qwen3.5:27b-q8_0`; first-pass latency was not interactive.
-- Remove or deprioritize `gemma4:31b-mlx`; warmed repeat was slow and missed strict JSON-only output.
+- `qwen3.5:27b-q8_0` was removed; first-pass latency was not interactive.
+- `gemma4:31b-mlx` was removed; warmed repeat was slow and missed strict JSON-only output.
 - Treat `glm-4.7-flash:q8_0` as optional; keep only for multilingual/lightweight comparison testing.
 
 Advanced benchmark result:
@@ -219,7 +217,7 @@ Advanced benchmark result:
 
 ## Suggested Next Steps
 
-1. Decide whether to actually remove deprioritized models with `ollama rm`.
+1. Decide whether to keep or remove `glm-4.7-flash:q8_0`.
 2. Benchmark a smaller Qwen Coder model as a faster fallback.
 3. Run a task-specific web-search benchmark through Open WebUI/SearXNG.
 4. Benchmark memory/RAG behavior separately with `qwen3-embedding:latest`.

@@ -22,8 +22,8 @@ Current retention call:
 | `gpt-oss:120b` | Keep as the high-quality local reasoner. |
 | `qwen3-embedding:latest` | Keep for RAG/semantic search. |
 | `glm-4.7-flash:q8_0` | Optional; remove if disk/RAM simplicity matters more than multilingual experimentation. |
-| `gemma4:31b-mlx` | Remove or deprioritize unless you want a Gemma comparison model. |
-| `qwen3.5:27b-q8_0` | Remove or deprioritize; first-pass latency was not interactive. |
+| `gemma4:31b-mlx` | Removed after benchmarking. |
+| `qwen3.5:27b-q8_0` | Removed after benchmarking. |
 
 The sampled advanced benchmark strengthened the split: `gpt-oss:120b` passed every coding/reasoning/JSON/RAG task, while `qwen3-coder:30b` was much faster and missed one edge case. See `docs/advanced-benchmark-results-2026-05-24.md`.
 
@@ -73,6 +73,8 @@ Tradeoffs:
 
 ## `gemma4:31b-mlx`
 
+Status: removed from local Ollama storage after benchmarking.
+
 Best for:
 
 - general chat and writing experiments
@@ -92,6 +94,8 @@ Tradeoffs:
 - benchmark claims vary by quantization, runtime, prompt, and task
 
 ## `qwen3.5:27b-q8_0`
+
+Status: removed from local Ollama storage after benchmarking.
 
 Best for:
 
