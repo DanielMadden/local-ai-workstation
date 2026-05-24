@@ -93,10 +93,10 @@ Current guidance:
 
 - `qwen3-coder:30b`: coding-agent default
 - `gpt-oss:120b`: strongest local general reasoning
-- `gemma4:31b-mlx`: Apple-friendly general chat
-- `qwen3.5:27b-q8_0`: general reasoning fallback
-- `glm-4.7-flash:q8_0`: likely most redundant unless it proves fast/useful
 - `qwen3-embedding:latest`: embeddings/RAG/memory, not chat
+- `glm-4.7-flash:q8_0`: optional multilingual/lightweight comparison model
+- `gemma4:31b-mlx`: optional Gemma-family comparison model
+- `qwen3.5:27b-q8_0`: remove/deprioritize; first-pass latency was not interactive
 
 ## Benchmark Harness
 
@@ -138,8 +138,9 @@ qwen3-coder:30b structured_extraction: 1.59s, 116.57 tok/s
 Interpretation so far:
 
 - `qwen3-coder:30b` is dramatically faster than `gemma4:31b-mlx` on the small prompt set.
-- Need manual answer-quality review before making final model recommendations.
-- First run numbers can include model load/warmup effects.
+- Warmed repeat quality review also favored `qwen3-coder:30b` and `gpt-oss:120b`.
+- `glm-4.7-flash:q8_0` and `gemma4:31b-mlx` missed strict JSON-only output by wrapping JSON in Markdown fences.
+- First run numbers can include model load/warmup effects; use warmed repeats for retention decisions.
 
 ## Benchmark Results
 
@@ -179,21 +180,34 @@ The current chat lost full permissions and switched to a restricted sandbox. Tha
 
 For a new chat, start it with full filesystem/network permissions if available. Then continue from the repo path above.
 
-## Suggested Next Steps
+## Latest Update
 
-1. Check whether the remaining benchmark finished.
-2. Add benchmark outputs to a non-ignored report file, for example:
+Warmed repeat benchmarks were reviewed and summarized in:
 
 ```text
 docs/benchmark-results-2026-05-24.md
 ```
 
-3. Run warmed-up repeats:
+The benchmark harness now supports:
 
 ```sh
-python3 scripts/benchmark_ollama.py --repeat 3
+python3 scripts/benchmark_ollama.py --save-responses
 ```
 
-4. Add a quality rubric and manually score outputs.
-5. Decide whether to keep or remove `glm-4.7-flash:q8_0`.
-6. Optionally benchmark memory/RAG behavior separately with `qwen3-embedding:latest`.
+Use that flag for local quality review; raw `benchmarks/results*.jsonl` and `benchmarks/summary*.json` files remain git-ignored.
+
+Current recommendation:
+
+- Keep `qwen3-coder:30b` as the default local model.
+- Keep `gpt-oss:120b` for high-quality local reasoning.
+- Keep `qwen3-embedding:latest` for RAG/semantic search.
+- Remove or deprioritize `qwen3.5:27b-q8_0`; first-pass latency was not interactive.
+- Remove or deprioritize `gemma4:31b-mlx`; warmed repeat was slow and missed strict JSON-only output.
+- Treat `glm-4.7-flash:q8_0` as optional; keep only for multilingual/lightweight comparison testing.
+
+## Suggested Next Steps
+
+1. Decide whether to actually remove deprioritized models with `ollama rm`.
+2. Benchmark a smaller Qwen Coder model as a faster fallback.
+3. Run a task-specific web-search benchmark through Open WebUI/SearXNG.
+4. Benchmark memory/RAG behavior separately with `qwen3-embedding:latest`.

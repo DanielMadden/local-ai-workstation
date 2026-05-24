@@ -9,10 +9,21 @@ Use these defaults:
 | Task | Start with |
 | --- | --- |
 | Coding agent / repo work | `qwen3-coder:30b` |
-| Hard reasoning | `gpt-oss:120b` |
-| Everyday chat | `gemma4:31b-mlx` or `qwen3.5:27b-q8_0` |
-| Fast drafts | `glm-4.7-flash:q8_0` |
+| Hard reasoning / careful critique | `gpt-oss:120b` |
+| Everyday chat | `qwen3-coder:30b` first, `gpt-oss:120b` when quality matters |
+| Strict JSON / structured output | `qwen3-coder:30b` or `gpt-oss:120b` |
 | RAG / semantic search | `qwen3-embedding:latest` |
+
+Current retention call:
+
+| Model | Recommendation |
+| --- | --- |
+| `qwen3-coder:30b` | Keep as the default local model. |
+| `gpt-oss:120b` | Keep as the high-quality local reasoner. |
+| `qwen3-embedding:latest` | Keep for RAG/semantic search. |
+| `glm-4.7-flash:q8_0` | Optional; remove if disk/RAM simplicity matters more than multilingual experimentation. |
+| `gemma4:31b-mlx` | Remove or deprioritize unless you want a Gemma comparison model. |
+| `qwen3.5:27b-q8_0` | Remove or deprioritize; first-pass latency was not interactive. |
 
 ## `qwen3-coder:30b`
 
@@ -62,17 +73,15 @@ Tradeoffs:
 
 Best for:
 
-- general chat
-- writing and editing
-- instruction-following
+- general chat and writing experiments
 - testing Google's Gemma family locally
-- balanced quality and speed
+- comparison against other local model families
 
-Why keep it:
+Why it is not a default here:
 
-- Google's Gemma line is designed for open/local use.
-- The MLX build should be well suited to Apple Silicon.
-- It is a good daily-driver candidate when `gpt-oss:120b` feels too slow.
+- In the warmed local benchmark, it was the slowest practical chat candidate.
+- It wrapped JSON in Markdown fences despite a strict "return only valid JSON" prompt.
+- `qwen3-coder:30b` and `gpt-oss:120b` covered the tested jobs better.
 
 Tradeoffs:
 
@@ -93,21 +102,23 @@ Tradeoffs:
 
 - less coding-specialized than Qwen Coder
 - likely less capable than the 120B model on very hard reasoning
+- first-pass local benchmark latency was too slow for interactive use in this setup
 
 ## `glm-4.7-flash:q8_0`
 
 Best for:
 
-- fast assistant responses
+- multilingual experiments
 - summaries
 - lightweight analysis
-- multilingual tasks
 - drafts where speed matters more than maximum depth
 
 Tradeoffs:
 
 - "flash" models usually optimize latency and throughput, not maximum reasoning depth
 - use a stronger model for final decisions or complex code changes
+- in the warmed local benchmark, it was slower wall-clock than `qwen3-coder:30b` and `gpt-oss:120b`
+- it did not reliably follow strict JSON-only output instructions
 
 ## `qwen3-embedding:latest`
 

@@ -9,6 +9,7 @@ It measures:
 - prompt evaluation speed when Ollama reports it
 - response length
 - a short response preview for manual quality checks
+- optionally, full responses for local quality review
 
 It does not automatically grade answer quality. Human review still matters, especially for coding and reasoning.
 
@@ -25,6 +26,19 @@ Results are written to:
 benchmarks/results.jsonl
 benchmarks/summary.json
 ```
+
+Add `--save-responses` when you want to inspect full answers:
+
+```sh
+python3 scripts/benchmark_ollama.py \
+  --models qwen3-coder:30b gpt-oss:120b \
+  --repeat 3 \
+  --save-responses \
+  --out benchmarks/results-quality.jsonl \
+  --summary benchmarks/summary-quality.json
+```
+
+Files matching `benchmarks/results*.jsonl` and `benchmarks/summary*.json` are ignored by git. Promote the findings into a Markdown report under `docs/` when they are worth keeping.
 
 ## Full Local Benchmark
 
@@ -64,6 +78,7 @@ For quality:
 - check whether it hallucinated APIs, files, or facts
 - check whether code suggestions are testable
 - check whether structured JSON is actually valid
+- check whether it obeyed length limits and "return only" constraints
 
 ## Optimization Knobs
 
@@ -112,5 +127,11 @@ The right default model can differ by workflow:
 
 - coding: `qwen3-coder:30b`
 - hard reasoning: `gpt-oss:120b`
-- everyday chat: `gemma4:31b-mlx` or `qwen3.5:27b-q8_0`
-- fast drafts: `glm-4.7-flash:q8_0`
+- everyday chat: start with `qwen3-coder:30b`; use `gpt-oss:120b` when quality matters more than latency
+- fast drafts: `qwen3-coder:30b`
+
+Current local benchmark report:
+
+```text
+docs/benchmark-results-2026-05-24.md
+```

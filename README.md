@@ -33,9 +33,9 @@ These models are installed in Ollama:
 | --- | ---: | --- |
 | `qwen3-coder:30b` | 18 GB | Coding agent behavior, repo edits, shell/tool workflows |
 | `gpt-oss:120b` | 65 GB | General reasoning, hard planning, broad analysis |
-| `gemma4:31b-mlx` | 20 GB | General chat, writing, fast local reasoning, Google Gemma family testing |
-| `qwen3.5:27b-q8_0` | 29 GB | General reasoning and instruction following |
-| `glm-4.7-flash:q8_0` | 31 GB | Fast general assistant work and multilingual tasks |
+| `gemma4:31b-mlx` | 20 GB | Optional Gemma-family comparison model |
+| `qwen3.5:27b-q8_0` | 29 GB | Optional; first-pass benchmark was too slow for daily use |
+| `glm-4.7-flash:q8_0` | 31 GB | Optional multilingual/lightweight comparison model |
 | `qwen3-embedding:latest` | 4.7 GB | Embeddings for retrieval/RAG, not normal chat |
 
 See [docs/models.md](docs/models.md) for selection guidance and [docs/benchmarking.md](docs/benchmarking.md) for local performance testing.
@@ -90,7 +90,7 @@ Open WebUI data is stored in the Docker volume `open-webui-searxng_open-webui-da
 
 1. Use `qwen3-coder:30b` when you want code help.
 2. Use `gpt-oss:120b` when quality matters more than speed.
-3. Use `gemma4:31b-mlx` or `qwen3.5:27b-q8_0` for everyday local chat.
+3. Use `qwen3-coder:30b` as the everyday local chat default unless a task specifically needs `gpt-oss:120b`.
 4. Turn on web search in Open WebUI when asking about current events, docs, packages, benchmarks, prices, laws, or anything time-sensitive.
 5. Treat local model answers as drafts when stakes are high. Local models are useful, but they are not magically current or infallible.
 

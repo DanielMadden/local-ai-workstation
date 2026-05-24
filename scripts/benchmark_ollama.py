@@ -35,7 +35,7 @@ def post_json(url, payload, timeout):
         return json.loads(res.read().decode("utf-8"))
 
 
-def run_once(base_url, model, prompt, timeout, num_ctx, temperature):
+def run_once(base_url, model, prompt, timeout, num_ctx, temperature, save_response):
     started = time.perf_counter()
     payload = {
         "model": model,
@@ -63,7 +63,7 @@ def run_once(base_url, model, prompt, timeout, num_ctx, temperature):
         prompt_tokens_per_second = prompt_eval_count / (prompt_eval_duration / 1_000_000_000)
 
     response = data.get("response", "")
-    return {
+    row = {
         "elapsed_seconds": elapsed,
         "eval_count": eval_count,
         "eval_duration_ns": eval_duration,
@@ -75,6 +75,9 @@ def run_once(base_url, model, prompt, timeout, num_ctx, temperature):
         "response_preview": response[:500],
         "done_reason": data.get("done_reason"),
     }
+    if save_response:
+        row["response"] = response
+    return row
 
 
 def summarize(results):
@@ -111,6 +114,14 @@ def main():
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--num-ctx", type=int, default=4096)
     parser.add_argument("--temperature", type=float, default=0.2)
+    parser.add_argument(
+        "--save-responses",
+        action="store_true",
+        help=(
+            "Store full model responses in the JSONL output for local quality review. "
+            "Use ignored benchmark files for raw output, then summarize durable findings in docs/."
+        ),
+    )
     args = parser.parse_args()
 
     prompts = load_prompts(args.prompts)
@@ -141,6 +152,7 @@ def main():
                                 args.timeout,
                                 args.num_ctx,
                                 args.temperature,
+                                args.save_responses,
                             )
                         )
                         row["ok"] = True

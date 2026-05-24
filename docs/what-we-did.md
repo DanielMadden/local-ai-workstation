@@ -25,7 +25,7 @@ The main split is:
 
 - Qwen Coder for coding-agent style work
 - gpt-oss 120B for stronger general reasoning
-- Gemma/Qwen/GLM for everyday chat and faster local tasks
+- Gemma/Qwen/GLM as optional comparison models, not current defaults
 - Qwen embedding for retrieval, not chat
 
 ## 3. Added A Web Tool Layer
@@ -59,3 +59,17 @@ docs/
 ```
 
 The repo does not contain model weights. Those remain managed by Ollama.
+
+## 6. Benchmarked Local Models
+
+The warmed repeat benchmark found:
+
+- `qwen3-coder:30b` is the best daily default on this machine.
+- `gpt-oss:120b` is the best high-quality local reasoning model.
+- `gemma4:31b-mlx`, `qwen3.5:27b-q8_0`, and `glm-4.7-flash:q8_0` are optional or removable unless a specific future benchmark shows a workload where they win.
+
+See:
+
+```text
+docs/benchmark-results-2026-05-24.md
+```
