@@ -1,5 +1,6 @@
 .DS_Store
 .env
+.venv/
 *.log
 node_modules/
 __pycache__/

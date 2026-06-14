@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "updated_at": "2026-05-24",
+  "default_tool_server": {
+    "host_base_url": "http://localhost:8765",
+    "docker_base_url": "http://host.docker.internal:8765",
+    "openapi_url": "http://host.docker.internal:8765/openapi.json",
+    "future_mcp_url": "http://localhost:8765/mcp"
+  },
+  "consumers": {
+    "codex_desktop": {
+      "recommended_integration": "shell_or_mcp",
+      "notes": "Use direct scripts/curl first; add MCP after the shared tool server is stable."
+    },
+    "codex_cli": {
+      "recommended_integration": "mcp_or_shell",
+      "notes": "Use codex mcp add/list for external MCP servers and codex exec for repeatable checks."
+    },
+    "open_webui": {
+      "recommended_integration": "openapi",
+      "notes": "Open WebUI should call the shared tool server through host.docker.internal because it runs in Docker."
+    },
+    "ollama": {
+      "recommended_integration": "none_directly",
+      "notes": "Ollama is only model inference; tools must be called by Open WebUI or another harness."
+    },
+    "claude_desktop": {
+      "recommended_integration": "mcp",
+      "notes": "Add after the shared server is working for Codex and Open WebUI."
+    }
+  },
+  "tools": [
+    {
+      "name": "searxng_search",
+      "status": "enabled",
+      "category": "search",
+      "locality": "mixed",
+      "consumers": ["open_webui"],
+      "urls": {
+        "host": "http://localhost:18080",
+        "docker": "http://searxng:8080"
+      },
+      "credentials": [],
+      "safety_level": "safe_public_read"
+    },
+    {
+      "name": "ollama_inference",
+      "status": "enabled",
+      "category": "model_runtime",
+      "locality": "local",
+      "consumers": ["open_webui", "codex_cli"],
+      "urls": {
+        "host": "http://localhost:11434",
+        "docker": "http://host.docker.internal:11434"
+      },
+      "credentials": [],
+      "safety_level": "local_compute"
+    },
+    {
+      "name": "fetch_url",
+      "status": "runnable",
+      "category": "fetch",
+      "locality": "mixed",
+      "consumers": ["codex_desktop", "codex_cli", "open_webui"],
+      "tool_server_endpoint": "POST /fetch_url",
+      "credentials": [],
+      "safety_level": "safe_public_read"
+    },
+    {
+      "name": "youtube_transcript",
+      "status": "runnable_dependency_gated",
+      "category": "video",
+      "locality": "mixed",
+      "consumers": ["codex_desktop", "codex_cli", "open_webui"],
+      "tool_server_endpoint": "POST /youtube_transcript",
+      "credentials": [],
+      "safety_level": "safe_public_read"
+    },
+    {
+      "name": "youtube_analyze_gemini",
+      "status": "runnable_key_gated",
+      "category": "video",
+      "locality": "cloud",
+      "consumers": ["codex_desktop", "codex_cli", "open_webui"],
+      "tool_server_endpoint": "POST /youtube_analyze_gemini",
+      "credentials": ["GEMINI_API_KEY"],
+      "safety_level": "cloud_read"
+    },
+    {
+      "name": "scrape_url",
+      "status": "planned",
+      "category": "scrape",
+      "locality": "cloud_or_local",
+      "consumers": ["codex_desktop", "codex_cli", "open_webui"],
+      "tool_server_endpoint": "POST /scrape_url",
+      "credentials": ["FIRECRAWL_API_KEY", "TAVILY_API_KEY", "SCRAPINGBEE_API_KEY"],
+      "safety_level": "cloud_read"
+    },
+    {
+      "name": "browser_open_page",
+      "status": "later",
+      "category": "browser",
+      "locality": "local",
+      "consumers": ["codex_desktop", "codex_cli", "open_webui"],
+      "tool_server_endpoint": "POST /browser/open_page",
+      "credentials": [],
+      "safety_level": "browser_read"
+    }
+  ]
+}

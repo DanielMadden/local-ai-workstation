@@ -26,6 +26,7 @@ Likely investigation paths:
 - Open WebUI tool/function calling support
 - A small local agent service that couples Ollama generation with browser observations/actions
 - Existing projects such as browser-use, Stagehand, Playwright MCP, or similar browser-agent frameworks
+- Web research/scraping/video tool lanes documented in [web-research-scraping-video-tools.md](web-research-scraping-video-tools.md)
 
 Acceptance criteria:
 
@@ -33,3 +34,36 @@ Acceptance criteria:
 - Identify which option works best for Codex, Claude, and local models.
 - Build or configure one minimal local proof of concept.
 - Add setup/run instructions and a safety note to this repo.
+
+## trackthis: YouTube and Website Research Tool Server
+
+Goal: add a small local tool server that Open WebUI can call for richer research than SearXNG alone.
+
+Reference research:
+
+- [tool-access-model.md](tool-access-model.md)
+- [tool-registry.md](tool-registry.md)
+- [research-tool-server.md](research-tool-server.md)
+- [web-research-scraping-video-tools.md](web-research-scraping-video-tools.md)
+
+Initial endpoints:
+
+- `GET /health`
+- `POST /fetch_url`
+- `POST /youtube_transcript`
+- `POST /youtube_analyze_gemini`
+
+Default implementation choices:
+
+- Use Jina Reader or local readability extraction for simple URL fetches.
+- Use `youtube-transcript-api` first for transcripts, with `yt-dlp` as a fallback.
+- Use Gemini API for direct public YouTube URL video understanding.
+- Expose the server through OpenAPI first, because Open WebUI currently recommends OpenAPI for most external tool-server deployments.
+
+Acceptance criteria:
+
+- The tool server runs locally and is reachable from the Open WebUI container through `host.docker.internal`.
+- A public web page can be fetched into clean text/markdown.
+- A public YouTube video with captions can return a timestamped transcript.
+- A public YouTube URL can be summarized through Gemini when `GEMINI_API_KEY` is configured.
+- Failure modes are explicit when captions are missing, a video is private/unlisted, or a provider API key is absent.

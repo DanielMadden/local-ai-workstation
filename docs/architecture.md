@@ -89,3 +89,28 @@ Ollama models are stored by Ollama, normally under:
 ```
 
 This repo stores only configuration and documentation, not the downloaded model weights.
+
+## Shared Tool Layer
+
+The next architecture step is a shared local research tool server. It should sit beside Open WebUI and SearXNG rather than inside a single client app.
+
+```text
+Codex Desktop / Codex CLI
+  |
+  |-- direct shell/scripts
+  `-- MCP, later
+        |
+        v
+Shared local research tool server on localhost:8765
+  |-- OpenAPI for Open WebUI
+  |-- manifest for tool discovery
+  |-- URL fetch
+  |-- YouTube transcript
+  |-- Gemini YouTube/video analysis
+  `-- Playwright browser automation, later
+        ^
+        |
+Open WebUI container via host.docker.internal:8765
+```
+
+See [tool-access-model.md](tool-access-model.md), [tool-registry.md](tool-registry.md), and [web-research-scraping-video-tools.md](web-research-scraping-video-tools.md).
