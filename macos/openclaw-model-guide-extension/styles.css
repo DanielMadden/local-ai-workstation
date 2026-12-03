@@ -1,0 +1,59 @@
+.ocmg-launcher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2147483000;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 10px 15px;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  font: 600 13px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+
+.ocmg-launcher:hover { filter: brightness(1.08); }
+.ocmg-launcher:focus-visible,
+.ocmg-close:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+.ocmg-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 72px;
+  z-index: 2147483001;
+  width: min(570px, calc(100vw - 32px));
+  max-height: min(760px, calc(100vh - 96px));
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  padding: 18px;
+  color: #f8fafc;
+  background: rgba(15, 18, 28, 0.97);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.48);
+  font: 14px/1.45 system-ui, -apple-system, sans-serif;
+  backdrop-filter: blur(18px);
+}
+
+.ocmg-panel[hidden] { display: none !important; }
+.ocmg-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ocmg-eyebrow { color: #a5b4fc; font-size: 11px; font-weight: 750; letter-spacing: 0.12em; }
+.ocmg-title { margin: 3px 0 0; color: #fff; font-size: 22px; line-height: 1.2; }
+.ocmg-close { border: 0; padding: 0 4px; color: #cbd5e1; background: none; font-size: 28px; cursor: pointer; }
+.ocmg-recommendation { margin: 15px 0; border-radius: 11px; padding: 11px 13px; color: #dbeafe; background: rgba(37, 99, 235, 0.17); }
+.ocmg-cards { display: grid; gap: 10px; }
+.ocmg-card { border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 13px; padding: 13px; background: rgba(255, 255, 255, 0.035); }
+.ocmg-card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ocmg-card-title { margin: 0; color: #fff; font-size: 16px; }
+.ocmg-badge { flex: none; border-radius: 999px; padding: 3px 7px; color: #c7d2fe; background: rgba(99, 102, 241, 0.2); font-size: 9px; font-weight: 800; letter-spacing: 0.08em; }
+.ocmg-summary { margin: 7px 0 10px; color: #e2e8f0; }
+.ocmg-details { display: grid; grid-template-columns: 76px 1fr; gap: 4px 9px; margin: 0; font-size: 12px; }
+.ocmg-details dt { color: #94a3b8; font-weight: 650; }
+.ocmg-details dd { margin: 0; color: #cbd5e1; }
+.ocmg-evidence { margin: 12px 2px 0; color: #94a3b8; font-size: 11px; }
+.ocmg-picker-note { display: block; margin-top: 2px; color: var(--muted, #94a3b8); font-size: 11px; font-weight: 400; white-space: normal; }
+
+@media (max-width: 640px) {
+  .ocmg-launcher { right: 14px; bottom: 14px; }
+  .ocmg-panel { right: 14px; bottom: 62px; width: calc(100vw - 28px); max-height: calc(100vh - 80px); }
+}

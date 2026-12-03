@@ -21,7 +21,8 @@ or refresh that Mac app with:
 ```
 
 The app starts the Gateway and Screen Agent bridge when necessary, then opens
-the authenticated Control UI in the isolated agent browser.
+the authenticated Control UI in the isolated agent browser. A built-in **Model
+Guide** explains the installed models and annotates the model picker.
 
 For command-line setup or troubleshooting:
 

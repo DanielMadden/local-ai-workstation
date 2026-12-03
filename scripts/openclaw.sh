@@ -9,6 +9,7 @@ PROGRAMMING_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)"
 SCREEN_AGENT_DIR="$PROGRAMMING_DIR/tools/screen-agent"
 SCREEN_AGENT_BIN="$SCREEN_AGENT_DIR/.venv/bin/screen-agent"
 EXTENSION_DIR="$SCREEN_AGENT_DIR/extension/chrome-extension"
+MODEL_GUIDE_EXTENSION_DIR="$SCRIPT_DIR/../macos/openclaw-model-guide-extension"
 AGENT_PROFILE="$HOME/.openclaw/agent-browser-profile"
 
 require_file() {
@@ -84,6 +85,7 @@ case "$command" in
     ;;
   browser)
     require_file "$EXTENSION_DIR/manifest.json"
+    require_file "$MODEL_GUIDE_EXTENSION_DIR/manifest.json"
     url="${1:-about:blank}"
     if curl --fail --silent --max-time 1 http://127.0.0.1:9223/json/version >/dev/null; then
       printf '%s' "$url" | /usr/bin/python3 -c '
@@ -109,10 +111,12 @@ with urllib.request.urlopen(request, timeout=5):
     mkdir -p "$AGENT_PROFILE"
     open -na "$chrome_app" --args \
       --user-data-dir="$AGENT_PROFILE" \
-      --load-extension="$EXTENSION_DIR" \
-      --disable-extensions-except="$EXTENSION_DIR" \
+      --load-extension="$EXTENSION_DIR,$MODEL_GUIDE_EXTENSION_DIR" \
+      --disable-extensions-except="$EXTENSION_DIR,$MODEL_GUIDE_EXTENSION_DIR" \
       --remote-debugging-port=9223 \
       --use-mock-keychain \
+      --no-first-run \
+      --no-default-browser-check \
       "$url"
     ;;
   cli)

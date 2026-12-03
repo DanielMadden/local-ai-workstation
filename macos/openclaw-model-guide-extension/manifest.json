@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "OpenClaw Local Model Guide",
+  "version": "0.1.0",
+  "description": "Shows strengths, weaknesses, and local benchmark guidance for Daniel's models.",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:18789/*",
+        "http://localhost:18789/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

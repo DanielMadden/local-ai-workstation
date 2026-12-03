@@ -5,6 +5,7 @@ RUNTIME_NODE="/opt/homebrew/opt/node@24/bin/node"
 OPENCLAW_CLI="$HOME/.openclaw/runtime/node_modules/openclaw/openclaw.mjs"
 SCREEN_AGENT_BIN="$HOME/.openclaw/runtime/screen-agent/bin/screen-agent"
 EXTENSION_DIR="$HOME/.openclaw/runtime/screen-agent-extension"
+MODEL_GUIDE_EXTENSION_DIR="$HOME/.openclaw/runtime/openclaw-model-guide-extension"
 AGENT_PROFILE="$HOME/.openclaw/agent-browser-profile"
 SCREEN_STATE_DIR="$HOME/.openclaw/screen-agent"
 LOG_DIR="$HOME/.openclaw/logs"
@@ -42,6 +43,7 @@ with urllib.request.urlopen(request, timeout=5):
   fi
 
   require_file "$EXTENSION_DIR/manifest.json"
+  require_file "$MODEL_GUIDE_EXTENSION_DIR/manifest.json"
   chrome_app="$(find "$HOME/Library/Caches/ms-playwright" -path '*chrome-mac-arm64/Google Chrome for Testing.app' -print 2>/dev/null | sort | tail -1)"
   if [ -z "$chrome_app" ]; then
     echo "Google Chrome for Testing was not found in the Playwright cache." >&2
@@ -50,10 +52,12 @@ with urllib.request.urlopen(request, timeout=5):
   mkdir -p "$AGENT_PROFILE"
   open -na "$chrome_app" --args \
     --user-data-dir="$AGENT_PROFILE" \
-    --load-extension="$EXTENSION_DIR" \
-    --disable-extensions-except="$EXTENSION_DIR" \
+    --load-extension="$EXTENSION_DIR,$MODEL_GUIDE_EXTENSION_DIR" \
+    --disable-extensions-except="$EXTENSION_DIR,$MODEL_GUIDE_EXTENSION_DIR" \
     --remote-debugging-port=9223 \
     --use-mock-keychain \
+    --no-first-run \
+    --no-default-browser-check \
     "$url"
 }
 

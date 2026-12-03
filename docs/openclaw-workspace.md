@@ -103,6 +103,11 @@ credential storage is intentionally needed for this isolated profile. The
 launcher uses Chrome's mock test keychain so new isolated runs do not need that
 prompt.
 
+The browser includes a local **Model Guide** button. It explains each installed
+model's strengths and weaknesses, shows the sampled benchmark result, and adds
+short descriptions to the model picker. Descriptive aliases make the intended
+choice visible even before opening the full guide.
+
 ## Verified Local Loop
 
 The browser fixture proof ran through the real OpenClaw Gateway, local

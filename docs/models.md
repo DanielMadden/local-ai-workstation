@@ -10,6 +10,7 @@ Use these defaults:
 | --- | --- |
 | Coding agent / repo work | `qwen3-coder:30b` |
 | Hard reasoning / careful critique | `gpt-oss:120b` |
+| Images / screenshots / visual layout | `qwen2.5vl:latest` |
 | Everyday chat | `qwen3-coder:30b` first, `gpt-oss:120b` when quality matters |
 | Strict JSON / structured output | `qwen3-coder:30b` or `gpt-oss:120b` |
 | RAG / semantic search | `qwen3-embedding:latest` |
@@ -21,6 +22,7 @@ Current retention call:
 | `qwen3-coder:30b` | Keep as the default local model. |
 | `gpt-oss:120b` | Keep as the high-quality local reasoner. |
 | `qwen3-embedding:latest` | Keep for RAG/semantic search. |
+| `qwen2.5vl:latest` | Keep as the local vision model. |
 | `glm-4.7-flash:q8_0` | Removed after benchmarking. |
 | `gemma4:31b-mlx` | Removed after benchmarking. |
 | `qwen3.5:27b-q8_0` | Removed after benchmarking. |
@@ -70,6 +72,28 @@ Tradeoffs:
 - text-only
 - still needs a tool layer for current facts and computer actions
 - may not be the best coding model despite being larger
+
+## `qwen2.5vl:latest`
+
+Best for:
+
+- understanding screenshots and images
+- OCR-like reading of visible text
+- visual layout and spatial inspection
+- supplying visual reasoning to Screen Agent
+
+Why it is separate from the default model:
+
+- the installed Ollama build advertises vision but not tool calling
+- it is an 8.3B Q4 model, much smaller than the two main text agents
+- it was not included in the local coding/reasoning benchmark, so no quality
+  ranking against those models is claimed
+
+Tradeoffs:
+
+- weaker choice for deep coding, architecture, and difficult reasoning
+- use Qwen Coder or GPT-OSS after extracting the relevant visual facts when a
+  task also requires extensive tools or code changes
 
 ## `gemma4:31b-mlx`
 
@@ -214,3 +238,19 @@ Prefer benchmark results that disclose:
 - whether tools were allowed
 
 Without those details, model comparisons can be misleading.
+
+## OpenClaw UI Labels
+
+The local OpenClaw launcher installs descriptive picker aliases:
+
+| Picker label | Model |
+| --- | --- |
+| `FAST-Code-Tools` | `ollama/qwen3-coder:30b` |
+| `BEST-Reasoning-Review` | `ollama/gpt-oss:120b` |
+| `VISION-Images-Screenshots` | `ollama/qwen2.5vl:latest` |
+
+The isolated browser also loads the **OpenClaw Local Model Guide** extension.
+Its **Model Guide** button opens the strengths/weaknesses cards inside the
+Control UI and adds one-line guidance to model-picker rows. The embedding model
+appears in the guide but remains excluded from the chat picker because it is a
+retrieval model, not a conversational model.
