@@ -5,13 +5,20 @@
 ```text
 Browser
   |
-  v
-Open WebUI on localhost:3000
+  |-- Open WebUI on localhost:3000
   |
   |-- local model calls --> Ollama on host.docker.internal:11434
   |
   `-- web search calls --> SearXNG container on searxng:8080
                             also exposed at localhost:18080
+
+OpenClaw Control UI on 127.0.0.1:18789
+  |
+  |-- local model calls --> Ollama on 127.0.0.1:11434
+  |
+  `-- local_browser_task --> Local Action Agent owner policy
+                              `-- Screen Agent DOM bridge
+                                    `-- isolated Chrome for Testing
 ```
 
 ## Why This Shape
@@ -65,6 +72,8 @@ Not fully local:
 | `3000` | Open WebUI | Main UI |
 | `18080` | SearXNG | Search UI and JSON API |
 | `11434` | Ollama | Local model API |
+| `18789` | OpenClaw | Loopback-only Gateway and Control UI |
+| `8765` | Screen Agent | Loopback DOM bridge |
 
 Port `8080` was already taken by nginx, so SearXNG is intentionally exposed as `18080`.
 
@@ -114,3 +123,7 @@ Open WebUI container via host.docker.internal:8765
 ```
 
 See [tool-access-model.md](tool-access-model.md), [tool-registry.md](tool-registry.md), and [web-research-scraping-video-tools.md](web-research-scraping-video-tools.md).
+
+The implemented browser-agent path is documented in
+[openclaw-workspace.md](openclaw-workspace.md). It uses a native OpenClaw plugin
+rather than exposing raw shell commands to the model.

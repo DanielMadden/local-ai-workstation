@@ -1,6 +1,6 @@
 # Tool Access Model
 
-Last updated: 2026-05-24
+Last updated: 2026-12-03
 
 ## Core Answer
 
@@ -10,6 +10,7 @@ Use both:
 
 - Codex Desktop: best day-to-day interface for repo work, app plugins, browser/computer-use tools, and long interactive work.
 - Codex CLI: best control plane for checking config, adding MCP servers, running non-interactive jobs, and testing tool wiring.
+- OpenClaw: persistent local-model agent workspace with chats, projects, worktrees, memory, and native tools.
 
 The shared capability layer should not live inside Codex Desktop or Open WebUI. It should be a separate local tool server that both can call.
 
@@ -27,6 +28,11 @@ Human
         |-- local models through Ollama
         |-- SearXNG search
         `-- shared local research tool server through OpenAPI
+
+  `-- OpenClaw
+        |-- local models through Ollama
+        |-- persistent sessions/workspaces
+        `-- local_browser_task through its native plugin
 
 Shared local research tool server
   |-- tool manifest
@@ -110,6 +116,15 @@ http://host.docker.internal:<port>
 ```
 
 because Open WebUI runs in Docker and the tool server runs on the Mac host.
+
+### OpenClaw
+
+OpenClaw is the agent harness for a local model that needs to inspect state,
+choose a next action, invoke tools, and retain project/session context. The
+native `local_browser_task` plugin delegates browser work to Local Action Agent,
+where the owner policy is authoritative, and then to Screen Agent's DOM bridge.
+
+This path is enabled and verified. See [openclaw-workspace.md](openclaw-workspace.md).
 
 ### Claude Desktop and Other MCP Clients
 
@@ -214,9 +229,12 @@ codex mcp add local-research --url http://localhost:8765/mcp
 codex mcp list
 ```
 
-### Phase 5: Browser Automation
+### Phase 5: Browser Automation — Implemented
 
-Add Playwright after fetch/transcript/video tools work.
+The local-model browser loop is implemented through OpenClaw, Local Action
+Agent, and Screen Agent. Playwright's Chrome for Testing supplies an isolated
+browser build/profile for the verified harness; Screen Agent supplies the live
+DOM observation/action bridge.
 
 Browser automation should be opt-in and should start with public/non-authenticated pages. Authenticated browsing needs tighter rules because it can act inside real accounts.
 

@@ -5,6 +5,8 @@ This repo documents and runs the local AI setup built on this Mac:
 - Ollama for local model serving
 - Open WebUI for a ChatGPT-style browser interface
 - SearXNG for private metasearch
+- OpenClaw for persistent local-agent chats, projects, tools, and worktrees
+- Local Action Agent plus Screen Agent for policy-bounded browser actions
 - Docker Compose to run the web UI and search layer
 
 The important idea is that the model itself does not browse the internet. The surrounding app gives it tools. In this setup, Open WebUI is the app, SearXNG is the web search tool, and Ollama is the local model runtime.
@@ -24,6 +26,11 @@ Useful local URLs:
 - Open WebUI: http://localhost:3000
 - SearXNG: http://localhost:18080
 - Ollama API: http://localhost:11434
+- OpenClaw Control UI: http://127.0.0.1:18789
+
+Open the authenticated Control UI with `./scripts/openclaw.sh dashboard`. See
+[docs/openclaw-workspace.md](docs/openclaw-workspace.md) for the workspace,
+browser-agent architecture, daily commands, and public/private boundary.
 
 ## Current Models
 
@@ -55,6 +62,9 @@ docker compose logs -f
 
 # Run smoke checks
 ./scripts/status.sh
+
+# Check the OpenClaw gateway and Screen Agent bridge
+./scripts/openclaw.sh status
 
 # Run a small model benchmark
 python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gpt-oss:120b --repeat 1

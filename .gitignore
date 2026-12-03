@@ -4,3 +4,7 @@
 *.log
 node_modules/
 __pycache__/
+
+# OpenClaw workspace memory is local and may contain private context.
+/MEMORY.md
+/memory/

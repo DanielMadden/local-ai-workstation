@@ -1,6 +1,6 @@
 # Next Tasks
 
-## trackthis: Local Browser-Agentic Capabilities
+## Completed: Local Browser-Agentic Capabilities
 
 Goal: figure out how to enable browser-agentic capabilities locally, meaning an interaction/read/feedback loop where an agent can inspect a browser page, click/type/navigate, observe the result, and continue.
 
@@ -34,6 +34,13 @@ Acceptance criteria:
 - Identify which option works best for Codex, Claude, and local models.
 - Build or configure one minimal local proof of concept.
 - Add setup/run instructions and a safety note to this repo.
+
+Completed on 2026-12-03 with OpenClaw, Local Action Agent, Screen Agent, Ollama,
+and an isolated Chrome for Testing profile. See
+[openclaw-workspace.md](openclaw-workspace.md),
+[architecture.md](architecture.md), and [tool-registry.md](tool-registry.md).
+The live proof used the real local model and independently verified resulting
+browser state.
 
 ## trackthis: YouTube and Website Research Tool Server
 

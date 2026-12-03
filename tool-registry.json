@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-05-24",
+  "updated_at": "2026-12-03",
   "default_tool_server": {
     "host_base_url": "http://localhost:8765",
     "docker_base_url": "http://host.docker.internal:8765",
@@ -19,6 +19,10 @@
     "open_webui": {
       "recommended_integration": "openapi",
       "notes": "Open WebUI should call the shared tool server through host.docker.internal because it runs in Docker."
+    },
+    "openclaw": {
+      "recommended_integration": "native_plugin",
+      "notes": "Persistent local-agent workspace; local_browser_task delegates to Local Action Agent and Screen Agent."
     },
     "ollama": {
       "recommended_integration": "none_directly",
@@ -97,8 +101,18 @@
       "safety_level": "cloud_read"
     },
     {
+      "name": "local_browser_task",
+      "status": "enabled",
+      "category": "browser_agent",
+      "locality": "local",
+      "consumers": ["openclaw"],
+      "plugin_source": "../local-action-agent/integrations/openclaw-local-action",
+      "credentials": [],
+      "safety_level": "owner_policy_action"
+    },
+    {
       "name": "browser_open_page",
-      "status": "later",
+      "status": "superseded",
       "category": "browser",
       "locality": "local",
       "consumers": ["codex_desktop", "codex_cli", "open_webui"],
