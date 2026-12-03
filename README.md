@@ -13,6 +13,18 @@ The important idea is that the model itself does not browse the internet. The su
 
 ## Quick Start
 
+For normal use, open **OpenClaw Local** from Applications or the Dock. Install
+or refresh that Mac app with:
+
+```sh
+./scripts/install-openclaw-app.sh
+```
+
+The app starts the Gateway and Screen Agent bridge when necessary, then opens
+the authenticated Control UI in the isolated agent browser.
+
+For command-line setup or troubleshooting:
+
 ```sh
 cd /Users/danielmadden/Documents/Programming/local-ai-workstation
 docker compose up -d
@@ -65,6 +77,9 @@ docker compose logs -f
 
 # Check the OpenClaw gateway and Screen Agent bridge
 ./scripts/openclaw.sh status
+
+# Start the complete local agent workspace and open its UI
+./scripts/openclaw.sh launch
 
 # Run a small model benchmark
 python3 scripts/benchmark_ollama.py --models qwen3-coder:30b gpt-oss:120b --repeat 1

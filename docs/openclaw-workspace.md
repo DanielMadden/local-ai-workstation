@@ -60,6 +60,22 @@ after testing a site in the isolated profile.
 
 ## Daily Use
 
+Open **OpenClaw Local** from the Dock or Applications for normal use. The Mac
+app starts the Gateway and DOM bridge if necessary and opens the authenticated
+Control UI in the isolated browser. Install or refresh it with:
+
+```sh
+./scripts/install-openclaw-app.sh
+```
+
+The installer puts the app in `/Applications` and copies its executable runtime
+to `~/Library/Application Support/OpenClaw Local`. Keeping the runtime outside
+`Documents` prevents macOS background-app privacy rules from blocking it.
+Screen Agent's installed Python runtime and extension copy live under
+`~/.openclaw/runtime`; private browser and session state remains outside Git.
+
+The underlying troubleshooting commands remain available:
+
 ```sh
 # Check the installed gateway and DOM bridge
 ./scripts/openclaw.sh status
